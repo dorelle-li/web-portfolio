@@ -500,6 +500,63 @@ body {
     display: none;
 }
 
+/* Project pages kept in repo but temporarily not linked from grid/collage */
+.project-entry-disabled {
+    cursor: default;
+}
+
+.project-entry-disabled:hover,
+.project-entry-disabled.scroll-visible:hover {
+    opacity: 1;
+}
+
+.project-entry-disabled:focus {
+    outline: none;
+}
+
+.filtered-image-item.project-entry-disabled,
+.filtered-image-item.project-entry-disabled.visible {
+    cursor: default;
+}
+
+.filtered-image-item.project-entry-disabled.visible:hover {
+    opacity: 1;
+}
+
+.project-in-progress-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+    background-color: rgba(255, 255, 255, 0.88);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.project-entry-disabled:hover .project-in-progress-label,
+.project-entry-disabled:focus-within .project-in-progress-label {
+    opacity: 1;
+}
+
+.filtered-image-item.project-entry-disabled {
+    position: absolute;
+}
+
+.filtered-image-item.project-entry-disabled .project-in-progress-label {
+    font-size: 0.65rem;
+    padding: 6px;
+}
+
 .image-placeholder {
     display: flex;
     justify-content: center;
@@ -507,6 +564,12 @@ body {
     width: 100%;
     overflow: hidden;
     background-color: transparent;
+    position: relative;
+}
+
+.filtered-image-item.project-entry-disabled {
+    overflow: hidden;
+    border-radius: 2px;
 }
 
 .image-placeholder img {

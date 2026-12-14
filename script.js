@@ -175,28 +175,41 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = 'projects/' + projectId + '.html';
     }
 
+    function isProjectEntryEnabled(el) {
+        return el && !el.classList.contains('project-entry-disabled');
+    }
+
     // Add event listeners to all project cards
     const projectCards = document.querySelectorAll('.project-card[data-project]');
     projectCards.forEach(card => {
+        const entryEnabled = isProjectEntryEnabled(card);
+
         card.addEventListener('click', () => {
+            if (!entryEnabled) {
+                return;
+            }
             const projectId = card.getAttribute('data-project');
             if (projectId) {
                 navigateToProject(projectId);
             }
         });
-        
-        // Add keyboard accessibility
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('role', 'button');
-        card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                const projectId = card.getAttribute('data-project');
-                if (projectId) {
-                    navigateToProject(projectId);
+
+        if (entryEnabled) {
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const projectId = card.getAttribute('data-project');
+                    if (projectId) {
+                        navigateToProject(projectId);
+                    }
                 }
-            }
-        });
+            });
+        } else {
+            card.removeAttribute('tabindex');
+            card.removeAttribute('role');
+        }
     });
 
     // Logic for the 'Artist Info' button
@@ -223,6 +236,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Add click handlers to all filtered images
     filteredImageItems.forEach(item => {
         item.addEventListener('click', () => {
+            if (!isProjectEntryEnabled(item)) {
+                return;
+            }
             const projectId = item.getAttribute('data-project');
             if (projectId) {
                 navigateToProject(projectId);
